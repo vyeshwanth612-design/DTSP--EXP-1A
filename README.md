@@ -14,28 +14,62 @@ PC installed with SCILAB.
 
 clc;
 clear;
+close;
+
+// Input sequence
 x = [1 2 3 4];
 N = length(x);
 
-X_direct = zeros(1,N);
+// Direct DFT calculation
+X = zeros(1,N);
 
 for k = 0:N-1
     for n = 0:N-1
-        X_direct(k+1) = X_direct(k+1) + x(n+1)*exp(-%i*2*%pi*k*n/N);
+        X(k+1) = X(k+1) + x(n+1)*exp(-%i*2*%pi*k*n/N);
     end
 end
 
-X_fft = fft(x);
+// FFT calculation
+Y = fft(x);
 
-disp("DFT using Direct Method:");
-disp(X_direct);
+// Display results
+disp("Direct DFT:");
+disp(X);
 
-disp("DFT using FFT Method:");
-disp(X_fft);
+disp("FFT:");
+disp(Y);
+
+// Graph plotting
+n = 0:N-1;
+k = 0:N-1;
+
+scf(1);
+
+subplot(3,2,1);
+plot2d3(n,x);
+xtitle("Input Sequence","n","x(n)");
+
+subplot(3,2,2);
+plot2d3(k,abs(X));
+xtitle("Magnitude of DFT","k","Magnitude");
+
+subplot(3,2,3);
+plot2d3(k,atan(imag(X),real(X)));
+xtitle("Phase of DFT","k","Phase");
+
+subplot(3,2,4);
+plot2d3(k,abs(Y));
+xtitle("Magnitude of FFT","k","Magnitude");
+
+subplot(3,2,5);
+plot2d3(k,atan(imag(Y),real(Y)));
+xtitle("Phase of FFT","k","Phase");
+
 ```
 
 # OUTPUT: 
-<img width="1025" height="606" alt="image" src="https://github.com/user-attachments/assets/8d188c22-ebf6-4611-8d12-7f6f34e5be12" />
+<img width="751" height="636" alt="image" src="https://github.com/user-attachments/assets/3e34b257-0f25-4b9d-8cb0-c972b3f4436e" />
+
 
 
 
